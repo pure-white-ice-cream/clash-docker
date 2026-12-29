@@ -21,7 +21,7 @@
   <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX-DO-FFB003.svg?logo=data:image/svg%2bxml;base64,DQo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPjxwYXRoIGQ9Ik00Ni44Mi0uMDU1aDYuMjVxMjMuOTY5IDIuMDYyIDM4IDIxLjQyNmM1LjI1OCA3LjY3NiA4LjIxNSAxNi4xNTYgOC44NzUgMjUuNDV2Ni4yNXEtMi4wNjQgMjMuOTY4LTIxLjQzIDM4LTExLjUxMiA3Ljg4NS0yNS40NDUgOC44NzRoLTYuMjVxLTIzLjk3LTIuMDY0LTM4LjAwNC0yMS40M1EuOTcxIDY3LjA1Ni0uMDU0IDUzLjE4di02LjQ3M0MxLjM2MiAzMC43ODEgOC41MDMgMTguMTQ4IDIxLjM3IDguODE3IDI5LjA0NyAzLjU2MiAzNy41MjcuNjA0IDQ2LjgyMS0uMDU2IiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZWNlY2VjO2ZpbGwtb3BhY2l0eToxIi8+PHBhdGggZD0iTTQ3LjI2NiAyLjk1N3EyMi41My0uNjUgMzcuNzc3IDE1LjczOGE0OS43IDQ5LjcgMCAwIDEgNi44NjcgMTAuMTU3cS00MS45NjQuMjIyLTgzLjkzIDAgOS43NS0xOC42MTYgMzAuMDI0LTI0LjM4N2E2MSA2MSAwIDAgMSA5LjI2Mi0xLjUwOCIgc3R5bGU9InN0cm9rZTpub25lO2ZpbGwtcnVsZTpldmVub2RkO2ZpbGw6IzE5MTkxOTtmaWxsLW9wYWNpdHk6MSIvPjxwYXRoIGQ9Ik03Ljk4IDcwLjkyNmMyNy45NzctLjAzNSA1NS45NTQgMCA4My45My4xMTNRODMuNDI2IDg3LjQ3MyA2Ni4xMyA5NC4wODZxLTE4LjgxIDYuNTQ0LTM2LjgzMi0xLjg5OC0xNC4yMDMtNy4wOS0yMS4zMTctMjEuMjYyIiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZjlhZjAwO2ZpbGwtb3BhY2l0eToxIi8+PC9zdmc+" alt="Linux DO"></a>
 </p>
 
-本项目独立维护，使用 [Mihomo](https://github.com/MetaCubeX/mihomo) **v1.19.33**、Zashboard **v3.30.0**（系统字体包）和 Subconverter **v0.9.2**。镜像支持 `linux/amd64`、`linux/arm64`、`linux/arm/v7` 和 `linux/386`。
+本项目独立维护，使用 [Mihomo](https://github.com/MetaCubeX/mihomo) **v1.19.36**、Zashboard **v3.30.0**（系统字体包）和 Subconverter **v0.9.2**。镜像支持 `linux/amd64`、`linux/arm64`、`linux/arm/v7` 和 `linux/386`。
 
 ## 快速开始
 
@@ -75,13 +75,13 @@ docker run -d --name clash-docker \
 
 在能联网的机器上，从 [GitHub Releases](https://github.com/pure-white-ice-cream/clash-docker/releases) 下载与设备架构对应的 `.tar.gz`。文件名会标出 `linux-amd64`、`linux-arm64`、`linux-arm-v7` 或 `linux-386`。在 Linux 上，可以把同版本的 `SHA256SUMS` 放在镜像包旁边，运行 `sha256sum -c --ignore-missing SHA256SUMS` 校验下载的包。
 
-把镜像包、`docker-compose.yml` 和准备好的 `.env` 拷到目标机器。以下用 3.1.3 的 amd64 包举例，导入时换成你下载的文件名。
+把镜像包、`docker-compose.yml` 和准备好的 `.env` 拷到目标机器。以下用 3.1.4 的 amd64 包举例，导入时换成你下载的文件名。
 
 ```bash
-docker load -i clash-docker-3.1.3-linux-amd64.tar.gz
+docker load -i clash-docker-3.1.4-linux-amd64.tar.gz
 ```
 
-导入会恢复镜像的版本标签。把 Compose 的 `image` 改为对应的标签，例如 `purewhiteicecream/clash-docker:3.1.3`，然后用本地镜像启动。
+导入会恢复镜像的版本标签。把 Compose 的 `image` 改为对应的标签，例如 `purewhiteicecream/clash-docker:3.1.4`，然后用本地镜像启动。
 
 ```bash
 docker compose up -d --pull never

@@ -8,7 +8,7 @@ COPY overlay-js/main.go ./
 RUN CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" GOARM=7 \
     go build -mod=readonly -trimpath -ldflags="-s -w" -o /clash-docker-overlay-js .
 
-FROM metacubex/mihomo:v1.19.33
+FROM metacubex/mihomo:v1.19.36
 
 # 安装依赖
 RUN apk add --no-cache jq curl bash unzip flock

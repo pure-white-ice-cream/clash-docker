@@ -2,9 +2,9 @@ name: Docker Image CI
 
 on:
   push:
-    branches: [ "main", "dev" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "dev" ]
+    branches: [ "main" ]
   workflow_dispatch:
 
 env:
@@ -45,8 +45,7 @@ jobs:
             ${{ env.HUB_IMAGE }}
             ${{ env.GHCR_IMAGE }}
           tags: |
-            type=ref,event=branch,branch=dev
-            type=ref,event=branch,branch=main
+            type=ref,event=branch
             type=raw,value=${{ steps.version.outputs.version }},enable=${{ github.ref == 'refs/heads/main' }}
             type=sha,prefix={{date 'YYYYMMDD'}}-
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
@@ -171,6 +170,21 @@ jobs:
             docker image rm "$image" "$source"
             docker image load --input "$archive"
             docker image inspect "$image" >/dev/null
+            if [[ "$platform" == "linux/amd64" ]]; then
+              # Exercise the imported image without a subscription or external network.
+              container=$(docker run -d --network none -e cron=off -e SECRET=offline-test "$image")
+              trap 'docker rm -f "$container" >/dev/null' EXIT
+              for attempt in {1..30}; do
+                if docker exec "$container" /usr/local/bin/healthcheck.sh 2>/dev/null; then
+                  break
+                fi
+                sleep 1
+              done
+              docker exec "$container" /usr/local/bin/healthcheck.sh
+              docker exec "$container" curl -fsS --max-time 5 http://127.0.0.1:9090/ui/ -o /dev/null
+              docker rm -f "$container" >/dev/null
+              trap - EXIT
+            fi
           done
           (cd "$output" && sha256sum -- "${archives[@]}" > SHA256SUMS)
 

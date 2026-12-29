@@ -14,7 +14,7 @@
 
 核心、面板和转换器用固定的上游稳定版。面板静态文件在构建时装入镜像，放在数据卷外。默认的 `external-ui-url` 也指向同一个发布包。更换面板时要用空卷和旧卷试一次，确认容器都能打开镜像内的版本。
 
-发版前改根目录的 [VERSION](VERSION)。推送 `main` 后，工作流读取该文件，在 Docker Hub 和 GHCR 发布对应版本和 `latest`。工作流也会打分支名和 `YYYYMMDD-sha` 标签。`dev` 镜像可供试用。需要标记发布提交时，Git 标签与 `VERSION` 对齐。关联 issue 时，在对应提交中写 `Refs #编号`。 [发布工作流](.github/workflows/docker-publish.yml)
+发版前改根目录的 [VERSION](VERSION)。推送 `main` 后，工作流读取该文件，在 Docker Hub 和 GHCR 发布对应版本和 `latest`。工作流也会打分支名和 `YYYYMMDD-sha` 标签。提交到 `main` 的 PR 只验证构建，不推送镜像。需要标记发布提交时，Git 标签与 `VERSION` 对齐。关联 issue 时，在对应提交中写 `Refs #编号`。 [发布工作流](.github/workflows/docker-publish.yml)
 
 发布后检查两个仓库的版本标签和架构清单。当前支持 `linux/amd64`、`linux/arm64`、`linux/arm/v7` 和 `linux/386`。工作流从本次推送的镜像导出四个离线包，导入验证通过后，将包和 `SHA256SUMS` 上传到同版本的 Release 草稿，再发布。版本标签尚未创建时，工作流会把它指向本次构建的提交。
 

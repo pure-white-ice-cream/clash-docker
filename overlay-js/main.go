@@ -13,7 +13,7 @@ import (
 
 func main() {
 	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: mihomo-overlay-js overlay.js < config.json")
+		fmt.Fprintln(os.Stderr, "usage: clash-docker-overlay-js overlay.js < config.json")
 		os.Exit(1)
 	}
 	if err := run(os.Args[1]); err != nil {

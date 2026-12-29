@@ -13,7 +13,7 @@ SECRET_FILE="${CONFIG_DIR}/.secret"
 SUBCONV_DIR="/subconverter"
 SUB_UA="${SUB_UA:-clash.meta}"
 
-. /usr/local/lib/mihomo-sub/runtime-config.sh
+. /usr/local/lib/clash-docker/runtime-config.sh
 
 MIXED_PORT="${MIXED_PORT:-7890}"
 CONTROLLER_PORT="${CONTROLLER_PORT:-9090}"
@@ -311,7 +311,7 @@ if [ "${script_enabled}" -eq 1 ]; then
   log_msg "[$(date +"%Y-%m-%d %H:%M:%S")] 执行 overlay.js..."
   yq -e -o=json 'select(kind == "map") | explode(.) | del(.secret)' "${candidate_file}" \
     > "${work_dir}/input.json" || fail_config_update "overlay.js 输入转换失败"
-  timeout -s KILL 5 mihomo-overlay-js "${OVERLAY_SCRIPT}" \
+  timeout -s KILL 5 clash-docker-overlay-js "${OVERLAY_SCRIPT}" \
     < "${work_dir}/input.json" > "${work_dir}/output.json" ||
     fail_config_update "overlay.js 执行失败或超时"
   yq -e -p=json -o=yaml 'select(kind == "map")' "${work_dir}/output.json" \
@@ -342,7 +342,7 @@ reload_response=$(reload_config)
 reload_exit_code=$?
 
 if [ "${reload_exit_code}" -ne 0 ]; then
-  log_msg "[$(date +"%Y-%m-%d %H:%M:%S")] Warning: mihomo 服务未启动，跳过热重载（启动后会读取新配置）"
+  log_msg "[$(date +"%Y-%m-%d %H:%M:%S")] Warning: 代理内核未启动，跳过热重载（启动后会读取新配置）"
   cp -f "${CONFIG_FILE}" "${GOOD_FILE}"
 elif [ "${reload_response}" -ne 204 ] && [ "${reload_response}" -ne 200 ]; then
   exit_code=1

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" width="96" height="96" alt="mihomo-sub Folded Hatch logo">
+  <img src="assets/logo.svg" width="96" height="96" alt="clash-docker Folded Hatch logo">
 </p>
 
-<h1 align="center">mihomo-sub</h1>
+<h1 align="center">clash-docker</h1>
 
 <p align="center">
   <a href="README.md">简体中文</a> · <strong>English</strong>
@@ -10,18 +10,18 @@
 
 <p align="center">
   <strong>Run an existing proxy subscription on your NAS or home router.</strong><br>
-  The container bundles Mihomo, Zashboard, and Subconverter. It can refresh subscriptions on a schedule and serve converted profiles to other devices on your LAN.
+  Manage your proxy from a web dashboard, refresh subscriptions on a schedule, and serve converted profiles to other devices on your LAN.
 </p>
 
 <p align="center">
-  <a href="https://github.com/pure-white-ice-cream/mihomo-sub/actions/workflows/docker-publish.yml"><img src="https://github.com/pure-white-ice-cream/mihomo-sub/actions/workflows/docker-publish.yml/badge.svg" alt="Docker Build and Publish"></a>
-  <a href="VERSION"><img src="https://img.shields.io/docker/v/purewhiteicecream/mihomo-sub?sort=semver&amp;label=version" alt="Image Version"></a>
-  <a href="https://hub.docker.com/r/purewhiteicecream/mihomo-sub"><img src="https://img.shields.io/docker/pulls/purewhiteicecream/mihomo-sub" alt="Docker Hub Pulls"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/pure-white-ice-cream/mihomo-sub" alt="License"></a>
+  <a href="https://github.com/pure-white-ice-cream/clash-docker/actions/workflows/docker-publish.yml"><img src="https://github.com/pure-white-ice-cream/clash-docker/actions/workflows/docker-publish.yml/badge.svg" alt="Docker Build and Publish"></a>
+  <a href="VERSION"><img src="https://img.shields.io/docker/v/purewhiteicecream/clash-docker?sort=semver&amp;label=version" alt="Image Version"></a>
+  <a href="https://hub.docker.com/r/purewhiteicecream/clash-docker"><img src="https://img.shields.io/docker/pulls/purewhiteicecream/clash-docker" alt="Docker Hub Pulls"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/pure-white-ice-cream/clash-docker" alt="License"></a>
   <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX-DO-FFB003.svg?logo=data:image/svg%2bxml;base64,DQo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPjxwYXRoIGQ9Ik00Ni44Mi0uMDU1aDYuMjVxMjMuOTY5IDIuMDYyIDM4IDIxLjQyNmM1LjI1OCA3LjY3NiA4LjIxNSAxNi4xNTYgOC44NzUgMjUuNDV2Ni4yNXEtMi4wNjQgMjMuOTY4LTIxLjQzIDM4LTExLjUxMiA3Ljg4NS0yNS40NDUgOC44NzRoLTYuMjVxLTIzLjk3LTIuMDY0LTM4LjAwNC0yMS40M1EuOTcxIDY3LjA1Ni0uMDU0IDUzLjE4di02LjQ3M0MxLjM2MiAzMC43ODEgOC41MDMgMTguMTQ4IDIxLjM3IDguODE3IDI5LjA0NyAzLjU2MiAzNy41MjcuNjA0IDQ2LjgyMS0uMDU2IiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZWNlY2VjO2ZpbGwtb3BhY2l0eToxIi8+PHBhdGggZD0iTTQ3LjI2NiAyLjk1N3EyMi41My0uNjUgMzcuNzc3IDE1LjczOGE0OS43IDQ5LjcgMCAwIDEgNi44NjcgMTAuMTU3cS00MS45NjQuMjIyLTgzLjkzIDAgOS43NS0xOC42MTYgMzAuMDI0LTI0LjM4N2E2MSA2MSAwIDAgMSA5LjI2Mi0xLjUwOCIgc3R5bGU9InN0cm9rZTpub25lO2ZpbGwtcnVsZTpldmVub2RkO2ZpbGw6IzE5MTkxOTtmaWxsLW9wYWNpdHk6MSIvPjxwYXRoIGQ9Ik03Ljk4IDcwLjkyNmMyNy45NzctLjAzNSA1NS45NTQgMCA4My45My4xMTNRODMuNDI2IDg3LjQ3MyA2Ni4xMyA5NC4wODZxLTE4LjgxIDYuNTQ0LTM2LjgzMi0xLjg5OC0xNC4yMDMtNy4wOS0yMS4zMTctMjEuMjYyIiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZjlhZjAwO2ZpbGwtb3BhY2l0eToxIi8+PC9zdmc+" alt="Linux DO"></a>
 </p>
 
-Includes Mihomo **v1.19.33**, Zashboard **v3.30.0** with system fonts, and Subconverter **v0.9.2**. Images are available for `linux/amd64`, `linux/arm64`, `linux/arm/v7`, and `linux/386`.
+This independently maintained image includes [Mihomo](https://github.com/MetaCubeX/mihomo) **v1.19.33**, Zashboard **v3.30.0** with system fonts, and Subconverter **v0.9.2**. Images are available for `linux/amd64`, `linux/arm64`, `linux/arm/v7`, and `linux/386`.
 
 ## Quick start
 
@@ -30,25 +30,25 @@ Includes Mihomo **v1.19.33**, Zashboard **v3.30.0** with system fonts, and Subco
 1. Put [docker-compose.yml](docker-compose.yml) and [.env.example](.env.example) in the same directory.
 2. Copy `.env.example` to `.env` and set `sub_url` to your subscription URL. Use `|` between URLs if you have more than one.
 3. Run `docker compose up -d` in that directory.
-4. Open `http://<host-ip>:9090/ui/` and enter `SECRET`. If you left it blank, the container generates a secret. Find it with `docker compose logs mihomo`.
+4. Open `http://<host-ip>:9090/ui/` and enter `SECRET`. If you left it blank, the container generates a secret. Find it with `docker compose logs clash-docker`.
 
 Set your client's HTTP or SOCKS proxy to `<host-ip>:7890`. The dashboard starts first and the initial subscription refresh runs in the background. Check the container logs to see when the nodes are ready.
 
-The Docker Hub image is `purewhiteicecream/mihomo-sub`. You can also use `ghcr.io/pure-white-ice-cream/mihomo-sub:latest` in Compose. For 1Panel, CasaOS, or Portainer, use the [stack example](deploy/portainer-stack.yml).
+The Docker Hub image is `purewhiteicecream/clash-docker`. You can also use `ghcr.io/pure-white-ice-cream/clash-docker:latest` in Compose. For 1Panel, CasaOS, or Portainer, use the [stack example](deploy/portainer-stack.yml).
 
 ### Docker Run
 
 ```bash
-docker run -d --name mihomo-sub \
+docker run -d --name clash-docker \
   --restart unless-stopped \
   -e sub_url='https://example.com/subscription' \
   -p 7890:7890 \
   -p 9090:9090 \
-  -v mihomo-data:/root/.config/mihomo \
-  purewhiteicecream/mihomo-sub:latest
+  -v clash-docker-data:/root/.config/mihomo \
+  purewhiteicecream/clash-docker:latest
 ```
 
-Use `docker logs mihomo-sub` to find the generated dashboard secret. Restrict the proxy and controller ports to your LAN.
+Use `docker logs clash-docker` to find the generated dashboard secret. Restrict the proxy and controller ports to your LAN.
 
 ## Settings
 
@@ -67,21 +67,21 @@ Most setups only need `sub_url`. The Compose file passes these settings from `.e
 | `SUB_TOKEN` | LAN subscription access token. Leave blank to generate and save one |
 | `NOTIFY_WEBHOOK` | Sends a POST with `{"status","message"}` when an update fails |
 
-Run `docker compose exec mihomo /usr/local/bin/sub.sh` to refresh now. A failed refresh keeps the current config. Look for the reason in the container logs or `log.txt` in the data volume.
+Run `docker compose exec clash-docker /usr/local/bin/sub.sh` to refresh now. A failed refresh keeps the current config. Look for the reason in the container logs or `log.txt` in the data volume.
 
 ## Advanced usage
 
 ### Start offline
 
-On a machine with internet access, download the `.tar.gz` for your device from [GitHub Releases](https://github.com/pure-white-ice-cream/mihomo-sub/releases). The filename includes `linux-amd64`, `linux-arm64`, `linux-arm-v7`, or `linux-386`. On Linux, you can put `SHA256SUMS` from the same release next to the archive and run `sha256sum -c --ignore-missing SHA256SUMS` to verify the download.
+On a machine with internet access, download the `.tar.gz` for your device from [GitHub Releases](https://github.com/pure-white-ice-cream/clash-docker/releases). The filename includes `linux-amd64`, `linux-arm64`, `linux-arm-v7`, or `linux-386`. On Linux, you can put `SHA256SUMS` from the same release next to the archive and run `sha256sum -c --ignore-missing SHA256SUMS` to verify the download.
 
-Copy the archive, `docker-compose.yml`, and your prepared `.env` to the target machine. This example loads the 3.1.2 archive for amd64. Use the filename you downloaded.
+Copy the archive, `docker-compose.yml`, and your prepared `.env` to the target machine. This example loads the 3.1.3 archive for amd64. Use the filename you downloaded.
 
 ```bash
-docker load -i mihomo-sub-3.1.2-linux-amd64.tar.gz
+docker load -i clash-docker-3.1.3-linux-amd64.tar.gz
 ```
 
-Docker restores the version tag from the archive. Set the Compose `image` to that tag, for example `purewhiteicecream/mihomo-sub:3.1.2`. Then start from the local image.
+Docker restores the version tag from the archive. Set the Compose `image` to that tag, for example `purewhiteicecream/clash-docker:3.1.3`. Then start from the local image.
 
 ```bash
 docker compose up -d --pull never
@@ -108,7 +108,7 @@ function main(config) {
 }
 ```
 
-Save the script beside the Compose file, add the following line to the `mihomo` service's `volumes`, and run `docker compose up -d`.
+Save the script beside the Compose file, add the following line to the `clash-docker` service's `volumes`, and run `docker compose up -d`.
 
 ```yaml
       - ./overlay.js:/root/.config/mihomo/overlay.js:ro
@@ -139,6 +139,8 @@ http://<host-ip>:25500/getprofile?name=profiles/clash.ini&token=<SUB_TOKEN>
 For other formats, use `surge.ini`, `quanx.ini`, or `singbox.ini`. The startup logs show the generated token.
 
 ## Data and versions
+
+**Upgrading from 3.1.2 or earlier?** Back up your volume and stop the old container to free its ports. For Compose, run `docker compose down` without `-v` using the old file. Keep the same directory, Compose project name, and `.env`, then replace the Compose file and run `docker compose up -d`. For `docker run`, replace `clash-docker-data` in the example with your existing volume name.
 
 Keep the volume mounted at `/root/.config/mihomo` when you recreate the container. It holds the current `config.yaml`, the `config.yaml.good` backup, and the saved secret and token in `.secret` and `.sub_token`. The image supplies the dashboard files.
 

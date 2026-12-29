@@ -3,9 +3,9 @@
 # overlay.yaml 请放入 data 卷，或取消下面绑定文件的注释
 
 services:
-  mihomo:
-    image: purewhiteicecream/mihomo-sub:latest
-    container_name: mihomo-sub
+  clash-docker:
+    image: purewhiteicecream/clash-docker:latest
+    container_name: clash-docker
     environment:
       TZ: ${TZ:-Asia/Shanghai}
       sub_url: ${sub_url}

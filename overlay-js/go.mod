@@ -1,4 +1,4 @@
-module github.com/pure-white-ice-cream/mihomo-sub/overlay-js
+module github.com/pure-white-ice-cream/clash-docker/overlay-js
 
 go 1.26.0
 

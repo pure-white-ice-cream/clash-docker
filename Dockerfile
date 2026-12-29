@@ -6,7 +6,7 @@ COPY overlay-js/go.mod overlay-js/go.sum ./
 RUN go mod download
 COPY overlay-js/main.go ./
 RUN CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" GOARM=7 \
-    go build -mod=readonly -trimpath -ldflags="-s -w" -o /mihomo-overlay-js .
+    go build -mod=readonly -trimpath -ldflags="-s -w" -o /clash-docker-overlay-js .
 
 FROM metacubex/mihomo:v1.19.33
 
@@ -66,16 +66,16 @@ ENV TZ=Asia/Shanghai \
 
 EXPOSE 7890 9090 25500
 
-LABEL org.opencontainers.image.title="mihomo-sub" \
-      org.opencontainers.image.description="Mihomo + Subconverter + Zashboard, with scheduled subscription updates" \
-      org.opencontainers.image.source="https://github.com/pure-white-ice-cream/mihomo-sub" \
+LABEL org.opencontainers.image.title="clash-docker" \
+      org.opencontainers.image.description="Proxy container with a web dashboard, subscription conversion and scheduled updates" \
+      org.opencontainers.image.source="https://github.com/pure-white-ice-cream/clash-docker" \
       org.opencontainers.image.licenses="MIT"
 
 COPY sub.sh /usr/local/bin/sub.sh
 COPY init.sh /usr/local/bin/init.sh
 COPY healthcheck.sh /usr/local/bin/healthcheck.sh
-COPY runtime-config.sh /usr/local/lib/mihomo-sub/runtime-config.sh
-COPY --from=overlay-builder /mihomo-overlay-js /usr/local/bin/mihomo-overlay-js
+COPY runtime-config.sh /usr/local/lib/clash-docker/runtime-config.sh
+COPY --from=overlay-builder /clash-docker-overlay-js /usr/local/bin/clash-docker-overlay-js
 RUN chmod +x /usr/local/bin/sub.sh /usr/local/bin/init.sh /usr/local/bin/healthcheck.sh
 
 HEALTHCHECK --interval=30s --timeout=8s --start-period=40s --retries=3 \

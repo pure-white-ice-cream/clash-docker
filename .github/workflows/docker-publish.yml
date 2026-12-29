@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
 
 env:
-  HUB_IMAGE: purewhiteicecream/mihomo-sub
-  GHCR_IMAGE: ghcr.io/pure-white-ice-cream/mihomo-sub
+  HUB_IMAGE: purewhiteicecream/clash-docker
+  GHCR_IMAGE: ghcr.io/pure-white-ice-cream/clash-docker
   IMAGE_PLATFORMS: linux/amd64,linux/arm64,linux/arm/v7,linux/386
 
 jobs:
@@ -134,7 +134,7 @@ jobs:
           IFS=',' read -r -a platforms <<< "$IMAGE_PLATFORMS"
           archives=()
           for platform in "${platforms[@]}"; do
-            archives+=("mihomo-sub-${RELEASE_VERSION}-${platform//\//-}.tar.gz")
+            archives+=("clash-docker-${RELEASE_VERSION}-${platform//\//-}.tar.gz")
           done
           assets=("${archives[@]}" SHA256SUMS)
 

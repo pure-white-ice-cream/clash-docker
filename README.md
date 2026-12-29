@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" width="96" height="96" alt="mihomo-sub 折舱标志">
+  <img src="assets/logo.svg" width="96" height="96" alt="clash-docker 折舱标志">
 </p>
 
-<h1 align="center">mihomo-sub</h1>
+<h1 align="center">clash-docker</h1>
 
 <p align="center">
   <strong>简体中文</strong> · <a href="README.en.md">English</a>
@@ -10,18 +10,18 @@
 
 <p align="center">
   <strong>把已有的代理订阅放到 NAS 或软路由上跑。</strong><br>
-  容器内置 Mihomo、Zashboard 和 Subconverter，能定时更新订阅，也能把转换后的订阅提供给局域网里的其他设备。
+  通过 Web 面板管理代理，定时更新订阅，并将转换后的订阅分享给局域网里的其他设备。
 </p>
 
 <p align="center">
-  <a href="https://github.com/pure-white-ice-cream/mihomo-sub/actions/workflows/docker-publish.yml"><img src="https://github.com/pure-white-ice-cream/mihomo-sub/actions/workflows/docker-publish.yml/badge.svg" alt="Docker 镜像构建与发布"></a>
-  <a href="VERSION"><img src="https://img.shields.io/docker/v/purewhiteicecream/mihomo-sub?sort=semver&amp;label=version" alt="镜像版本"></a>
-  <a href="https://hub.docker.com/r/purewhiteicecream/mihomo-sub"><img src="https://img.shields.io/docker/pulls/purewhiteicecream/mihomo-sub" alt="Docker Hub 拉取量"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/pure-white-ice-cream/mihomo-sub" alt="许可证"></a>
+  <a href="https://github.com/pure-white-ice-cream/clash-docker/actions/workflows/docker-publish.yml"><img src="https://github.com/pure-white-ice-cream/clash-docker/actions/workflows/docker-publish.yml/badge.svg" alt="Docker 镜像构建与发布"></a>
+  <a href="VERSION"><img src="https://img.shields.io/docker/v/purewhiteicecream/clash-docker?sort=semver&amp;label=version" alt="镜像版本"></a>
+  <a href="https://hub.docker.com/r/purewhiteicecream/clash-docker"><img src="https://img.shields.io/docker/pulls/purewhiteicecream/clash-docker" alt="Docker Hub 拉取量"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/pure-white-ice-cream/clash-docker" alt="许可证"></a>
   <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX-DO-FFB003.svg?logo=data:image/svg%2bxml;base64,DQo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPjxwYXRoIGQ9Ik00Ni44Mi0uMDU1aDYuMjVxMjMuOTY5IDIuMDYyIDM4IDIxLjQyNmM1LjI1OCA3LjY3NiA4LjIxNSAxNi4xNTYgOC44NzUgMjUuNDV2Ni4yNXEtMi4wNjQgMjMuOTY4LTIxLjQzIDM4LTExLjUxMiA3Ljg4NS0yNS40NDUgOC44NzRoLTYuMjVxLTIzLjk3LTIuMDY0LTM4LjAwNC0yMS40M1EuOTcxIDY3LjA1Ni0uMDU0IDUzLjE4di02LjQ3M0MxLjM2MiAzMC43ODEgOC41MDMgMTguMTQ4IDIxLjM3IDguODE3IDI5LjA0NyAzLjU2MiAzNy41MjcuNjA0IDQ2LjgyMS0uMDU2IiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZWNlY2VjO2ZpbGwtb3BhY2l0eToxIi8+PHBhdGggZD0iTTQ3LjI2NiAyLjk1N3EyMi41My0uNjUgMzcuNzc3IDE1LjczOGE0OS43IDQ5LjcgMCAwIDEgNi44NjcgMTAuMTU3cS00MS45NjQuMjIyLTgzLjkzIDAgOS43NS0xOC42MTYgMzAuMDI0LTI0LjM4N2E2MSA2MSAwIDAgMSA5LjI2Mi0xLjUwOCIgc3R5bGU9InN0cm9rZTpub25lO2ZpbGwtcnVsZTpldmVub2RkO2ZpbGw6IzE5MTkxOTtmaWxsLW9wYWNpdHk6MSIvPjxwYXRoIGQ9Ik03Ljk4IDcwLjkyNmMyNy45NzctLjAzNSA1NS45NTQgMCA4My45My4xMTNRODMuNDI2IDg3LjQ3MyA2Ni4xMyA5NC4wODZxLTE4LjgxIDYuNTQ0LTM2LjgzMi0xLjg5OC0xNC4yMDMtNy4wOS0yMS4zMTctMjEuMjYyIiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZjlhZjAwO2ZpbGwtb3BhY2l0eToxIi8+PC9zdmc+" alt="Linux DO"></a>
 </p>
 
-内置 Mihomo **v1.19.33**、Zashboard **v3.30.0**（系统字体包）和 Subconverter **v0.9.2**。镜像支持 `linux/amd64`、`linux/arm64`、`linux/arm/v7` 和 `linux/386`。
+本项目独立维护，使用 [Mihomo](https://github.com/MetaCubeX/mihomo) **v1.19.33**、Zashboard **v3.30.0**（系统字体包）和 Subconverter **v0.9.2**。镜像支持 `linux/amd64`、`linux/arm64`、`linux/arm/v7` 和 `linux/386`。
 
 ## 快速开始
 
@@ -30,25 +30,25 @@
 1. 下载仓库里的 [docker-compose.yml](docker-compose.yml) 和 [.env.example](.env.example)，放在同一个目录。
 2. 把 `.env.example` 复制为 `.env`，把 `sub_url` 改成你的订阅地址。有多条订阅时用 `|` 分隔。
 3. 在该目录运行 `docker compose up -d`。
-4. 浏览器打开 `http://<主机IP>:9090/ui/`。首次访问时填入 `SECRET`。如果没有设置它，容器会生成一个密钥，可用 `docker compose logs mihomo` 查看。
+4. 浏览器打开 `http://<主机IP>:9090/ui/`。首次访问时填入 `SECRET`。如果没有设置它，容器会生成一个密钥，可用 `docker compose logs clash-docker` 查看。
 
 客户端的 HTTP 或 SOCKS 代理地址填 `<主机IP>:7890`。容器先启动面板，再在后台拉取订阅。首次配置时，可以在日志里看下载和转换是否已经完成。
 
-Docker Hub 镜像是 `purewhiteicecream/mihomo-sub`。也可以将 Compose 里的 `image` 改成 `ghcr.io/pure-white-ice-cream/mihomo-sub:latest`。1Panel、CasaOS 或 Portainer 可以导入 [Portainer Stack 示例](deploy/portainer-stack.yml)。
+Docker Hub 镜像是 `purewhiteicecream/clash-docker`。也可以将 Compose 里的 `image` 改成 `ghcr.io/pure-white-ice-cream/clash-docker:latest`。1Panel、CasaOS 或 Portainer 可以导入 [Portainer Stack 示例](deploy/portainer-stack.yml)。
 
 ### Docker Run
 
 ```bash
-docker run -d --name mihomo-sub \
+docker run -d --name clash-docker \
   --restart unless-stopped \
   -e sub_url='https://example.com/subscription' \
   -p 7890:7890 \
   -p 9090:9090 \
-  -v mihomo-data:/root/.config/mihomo \
-  purewhiteicecream/mihomo-sub:latest
+  -v clash-docker-data:/root/.config/mihomo \
+  purewhiteicecream/clash-docker:latest
 ```
 
-用 `docker logs mihomo-sub` 查看生成的面板密钥。把代理端口和控制端口限制在局域网内。
+用 `docker logs clash-docker` 查看生成的面板密钥。把代理端口和控制端口限制在局域网内。
 
 ## 常用设置
 
@@ -67,21 +67,21 @@ docker run -d --name mihomo-sub \
 | `SUB_TOKEN` | 家庭订阅的访问令牌，留空会生成并保存 |
 | `NOTIFY_WEBHOOK` | 更新失败时 POST `{"status","message"}` 到这个地址 |
 
-要马上更新订阅，可以运行 `docker compose exec mihomo /usr/local/bin/sub.sh`。更新失败时，容器会保留当前配置。具体原因在容器日志和数据卷里的 `log.txt`。
+要马上更新订阅，可以运行 `docker compose exec clash-docker /usr/local/bin/sub.sh`。更新失败时，容器会保留当前配置。具体原因在容器日志和数据卷里的 `log.txt`。
 
 ## 进阶教程
 
 ### 离线启动
 
-在能联网的机器上，从 [GitHub Releases](https://github.com/pure-white-ice-cream/mihomo-sub/releases) 下载与设备架构对应的 `.tar.gz`。文件名会标出 `linux-amd64`、`linux-arm64`、`linux-arm-v7` 或 `linux-386`。在 Linux 上，可以把同版本的 `SHA256SUMS` 放在镜像包旁边，运行 `sha256sum -c --ignore-missing SHA256SUMS` 校验下载的包。
+在能联网的机器上，从 [GitHub Releases](https://github.com/pure-white-ice-cream/clash-docker/releases) 下载与设备架构对应的 `.tar.gz`。文件名会标出 `linux-amd64`、`linux-arm64`、`linux-arm-v7` 或 `linux-386`。在 Linux 上，可以把同版本的 `SHA256SUMS` 放在镜像包旁边，运行 `sha256sum -c --ignore-missing SHA256SUMS` 校验下载的包。
 
-把镜像包、`docker-compose.yml` 和准备好的 `.env` 拷到目标机器。以下用 3.1.2 的 amd64 包举例，导入时换成你下载的文件名。
+把镜像包、`docker-compose.yml` 和准备好的 `.env` 拷到目标机器。以下用 3.1.3 的 amd64 包举例，导入时换成你下载的文件名。
 
 ```bash
-docker load -i mihomo-sub-3.1.2-linux-amd64.tar.gz
+docker load -i clash-docker-3.1.3-linux-amd64.tar.gz
 ```
 
-导入会恢复镜像的版本标签。把 Compose 的 `image` 改为对应的标签，例如 `purewhiteicecream/mihomo-sub:3.1.2`，然后用本地镜像启动。
+导入会恢复镜像的版本标签。把 Compose 的 `image` 改为对应的标签，例如 `purewhiteicecream/clash-docker:3.1.3`，然后用本地镜像启动。
 
 ```bash
 docker compose up -d --pull never
@@ -110,7 +110,7 @@ function main(config) {
 }
 ```
 
-把脚本放在 Compose 文件旁，在 `mihomo` 服务已有的 `volumes` 下增加一行。
+把脚本放在 Compose 文件旁，在 `clash-docker` 服务已有的 `volumes` 下增加一行。
 
 ```yaml
       - ./overlay.js:/root/.config/mihomo/overlay.js:ro
@@ -141,6 +141,8 @@ http://<主机IP>:25500/getprofile?name=profiles/clash.ini&token=<SUB_TOKEN>
 其他格式把 `clash.ini` 换成 `surge.ini`、`quanx.ini` 或 `singbox.ini`。生成的令牌也能在启动日志里找到。
 
 ## 数据和版本
+
+**从 3.1.2 或更早版本升级**时，先备份数据卷并停止旧容器，避免端口冲突。使用 Compose 时，在原目录用旧文件执行 `docker compose down`（不要加 `-v`），保留原项目名和 `.env`，再换用新版 Compose 文件并运行 `docker compose up -d`。使用 `docker run` 时，把示例中的 `clash-docker-data` 换成原来的卷名。
 
 重建容器时保留挂载到 `/root/.config/mihomo` 的数据卷。里面的 `config.yaml` 是当前配置，`config.yaml.good` 是备份，`.secret` 和 `.sub_token` 保存密钥和令牌。面板文件由镜像提供。
 

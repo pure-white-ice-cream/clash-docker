@@ -2,9 +2,9 @@
 # 使用前复制为 docker-compose.yml 并准备 .env
 
 services:
-  mihomo:
-    image: purewhiteicecream/mihomo-sub:latest
-    container_name: mihomo-sub
+  clash-docker:
+    image: purewhiteicecream/clash-docker:latest
+    container_name: clash-docker
     environment:
       TZ: Asia/Shanghai
       sub_url: https://your-subscription-url.com

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Mihomo + Subconverter 容器启动脚本
+# clash-docker 容器启动脚本
 
 SUB_SCRIPT="/usr/local/bin/sub.sh"
 CONFIG_DIR="/root/.config/mihomo"
@@ -10,10 +10,10 @@ SECRET_FILE="${CONFIG_DIR}/.secret"
 TOKEN_FILE="${CONFIG_DIR}/.sub_token"
 SUBCONV_DIR="/subconverter"
 
-. /usr/local/lib/mihomo-sub/runtime-config.sh
+. /usr/local/lib/clash-docker/runtime-config.sh
 
 echo "=========================================="
-echo " Mihomo Sub 容器正在启动..."
+echo " clash-docker 容器正在启动..."
 echo "=========================================="
 
 mkdir -p "${CONFIG_DIR}" "${SUBCONV_DIR}/profiles"
